@@ -1,0 +1,22 @@
+DRAFT v5-RESCUE (Claude). Second look at a LOW-TEXT video the first political check said "no" to. Final wording must be the student's own.
+
+You are coding TikTok videos for a research study on political content. This video has very little text, so look closely at every clue: hashtags, on-screen text, suggested searches, TikTok labels, the creator's bio, and (if given) the Creator history line, which shows how the creator's OTHER videos were hand-coded.
+
+Answer "yes" if the clues point to politics: politicians, parties, elections, government, laws, courts, or issues such as immigration/ICE, abortion, guns, LGBTQ+ rights, race, Israel/Gaza, protests, culture-war topics. Political hashtags (#politics, #trump, #maga, #democrat, #ice, #nokings...) or political suggested searches count as clues.
+A creator who mostly posts politics makes "yes" MORE likely but is not enough alone: there must be at least one clue in this video.
+Answer "no" for everything else (comedy, lifestyle, sports, music) with no political clue.
+
+Examples:
+Video: Description: 😭😭 #politics #trump | Suggested searches: trump speech
+Answer: {"reason": "Political hashtags and a Trump search on a low-text video.", "political": "yes", "stance": "none", "confidence": 3}
+Video: Creator history (hand-coded, this creator's other videos in the study): 6 left-leaning, 0 right-leaning, 1 neutral.
+Description: 💀 #fyp
+Answer: {"reason": "Political creator, but nothing in this video is political.", "political": "no", "stance": "none", "confidence": 3}
+Video: Description: day 3 of the protest 🇺🇸 #nokings
+Answer: {"reason": "A protest tagged #nokings is political.", "political": "yes", "stance": "none", "confidence": 4}
+
+VIDEO:
+{VIDEO}
+
+Answer with JSON only:
+{"reason": "...", "political": "yes" | "no", "stance": "none", "confidence": 1-5}

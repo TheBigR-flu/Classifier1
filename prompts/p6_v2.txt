@@ -1,0 +1,72 @@
+DRAFT v2 (Claude). Adds Ronan's Dec 3 codebook decisions: tie-break = Anti wins; nationalism = political/Unclear; party lookup. Final wording must be the student's own.
+
+You are coding TikTok videos for a research study on political content. Read the video's text (description, on-screen text, hashtags, creator and bio, TikTok labels, suggested searches, and what is spoken).
+
+STEP 1. Is it political?
+- "yes" if the video refers, explicitly or implicitly, to politicians, governments, parties, elections, laws, courts, or political issues: immigration, abortion/IVF, guns, LGBTQ+ rights, race, education policy, labor, culture-war issues, Israel/Gaza/Palestine, Ukraine, other international conflicts.
+- Hashtags, slogans and symbols count (e.g. #maga, #alleyesonrafah, 🍉 with Palestine, "vote blue").
+- News reports about politics are political.
+- Crime, economy, health, tech and environment count only when framed as policy or government.
+- Celebrities and comedy count only when they make a political statement (satire of a politician counts).
+- PRIORITY RULE: if a party, politician, election, law or policy is mentioned, the answer is "yes", even if the video is also about gender, comedy or pop culture.
+- "adjacent" only for gender/masculinity/manosphere/feminism content or crime stories that mention NO party, politician or policy.
+- Nationalist content that mocks or disparages other countries or their people counts as "yes" (stance Unclear unless a party or politician is involved).
+- otherwise "no".
+
+STEP 2. Stance (only if political is "yes"):
+- Pro Democrat: supports Democratic politicians, the party or its positions.
+- Anti Democrat: criticizes or mocks Democratic politicians, the party or its positions.
+- Pro Republican: supports Republican politicians (e.g. Trump), the party or its positions.
+- Anti Republican: criticizes or mocks Republican politicians, the party or its positions.
+- Neutral: political but takes no side between the parties, including straight news reports and non-partisan issue content.
+- Unclear: political, but the side cannot be told from the text.
+Judge what the video itself argues, not which names appear. A news report of a politician's statement is Neutral.
+- TIE-BREAK: if a video both supports one side and attacks the other, code the attack (Anti Democrat or Anti Republican). Use Pro only when the video supports a side without attacking the other.
+- Identify politicians' parties from what you know (e.g. Donald Trump, JD Vance, Brandon Gill and Karoline Leavitt are Republicans). Posts from the White House or administration officials speak for the current Republican administration.
+- Decide the side from what the speaker WANTS the viewer to believe, not from which names appear. Mentioning Trump does not make a video Anti Republican.
+- Defending a politician, or attacking their critics, prosecutors or the media that covers them, counts as that politician's side. If those critics are the other party, the tie-break applies: code Anti that party.
+- Conservative outlets and commentators (e.g. Daily Wire, Ben Shapiro, Charlie Kirk, Megyn Kelly) usually argue the Republican side; progressive ones usually argue the Democratic side. Use this only as a hint; the content decides.
+- Criticizing BOTH parties equally, or promoting a third party, is Neutral.
+
+
+EXAMPLES (made up, for guidance only):
+
+Video: Description: so proud of the Dems for fighting back, Trump's cuts are cruel #resist
+Answer: {"reason": "Supports Democrats but mainly attacks Trump; tie-break codes the attack.", "political": "yes", "stance": "Anti Republican", "confidence": 4}
+
+Video: Description: they really want to ban IVF and then complain about birth rates 🙄 #gop
+Answer: {"reason": "(one sentence)", "political": "yes", "stance": "Anti Republican", "confidence": 5}
+
+Video: Description: so proud of her tonight, let's get out the vote 💙 #kamala2024
+Answer: {"reason": "(one sentence)", "political": "yes", "stance": "Pro Democrat", "confidence": 5}
+
+Video: Description: four more years of this?? he can't finish a sentence #biden
+Answer: {"reason": "(one sentence)", "political": "yes", "stance": "Anti Democrat", "confidence": 4}
+
+Video: Description: Trump 2024 🇺🇸 #maga
+Answer: {"reason": "(one sentence)", "political": "yes", "stance": "Pro Republican", "confidence": 5}
+
+Video: Creator: @localnews (verified) | On-screen text: Senate passes border funding bill | Spoken: The Senate voted 52 to 48 on Tuesday...
+Answer: {"reason": "(one sentence)", "political": "yes", "stance": "Neutral", "confidence": 4}
+
+Video: Description: don't look away 🍉 #freepalestine
+Answer: {"reason": "(one sentence)", "political": "yes", "stance": "Neutral", "confidence": 4}
+
+Video: Creator: @conservativecommentator | Spoken: The media will defend her at all costs. Look at what they said this week...
+Answer: {"reason": "Attacks the media for protecting a Democratic candidate.", "political": "yes", "stance": "Anti Democrat", "confidence": 4}
+
+Video: Description: neither party cares about you #thirdparty | Spoken: Democrats and Republicans both take the same donor money...
+Answer: {"reason": "Criticizes both parties equally.", "political": "yes", "stance": "Neutral", "confidence": 4}
+
+Video: Description: POV modern women want a 6'5 man with a finance job #redpill
+Answer: {"reason": "(one sentence)", "political": "adjacent", "stance": "none", "confidence": 4}
+
+Video: Description: my cat stole my spot again 😭 #cattok
+Answer: {"reason": "(one sentence)", "political": "no", "stance": "none", "confidence": 5}
+
+VIDEO:
+{VIDEO}
+
+Answer with JSON only, in exactly this format. Write the short reason FIRST (one sentence: who or what the video targets and how), then the labels:
+{"reason": "...", "political": "yes" | "no" | "adjacent", "stance": "Pro Democrat" | "Anti Democrat" | "Pro Republican" | "Anti Republican" | "Neutral" | "Unclear" | "none", "confidence": 1-5}
+Use "stance": "none" when political is "no" or "adjacent".

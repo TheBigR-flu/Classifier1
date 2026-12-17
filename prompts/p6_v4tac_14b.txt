@@ -1,0 +1,59 @@
+DRAFT v5-BIG (Claude). Identical to p6_v4tac, run with qwen2.5:14b (own file name so its answers are cached separately). Same as v4-TA; the pipeline adds a "Creator history" line built from your hand codes of the creator's OTHER videos. Target-attitude stance: the model lists who the video is about and the creator's attitude toward each, with the words that show it. The code (v4_parsers.py) looks up each target's party and decides the side. Final wording must be the student's own.
+
+You are coding TikTok videos for a research study on political content. This video was already judged political. Read its text (description, on-screen text, hashtags, creator and bio, TikTok labels, suggested searches, and what is spoken).
+
+STEP 1. TARGETS: list the political people, parties, groups or movements the video is about (up to 4). Examples: Trump, JD Vance, ICE, MAGA, Republicans, Biden, Kamala Harris, Newsom, Mamdani, Democrats, liberals, "the left", socialism.
+For each target give:
+- "attitude": the CREATOR's attitude toward that target: "positive" (praises, defends, supports, cheers), "negative" (mocks, criticizes, blames, insults) or "neutral" (only reports or mentions).
+- "evidence": the few words from the video that show the attitude.
+- "party": "Republican", "Democrat" or "neither" (your best knowledge of the target).
+
+RULES:
+- Hashtags and names appear on BOTH sides, because creators tag the people they are mocking. #maga or #trump on a video does not mean the creator likes Trump. Judge the attitude only from what the creator says or shows.
+- Sarcasm flips the meaning: "MAGA was right, eggs are SO cheap now 🙃" is NEGATIVE toward MAGA.
+- Do NOT guess the creator's politics from their name, handle, bio emojis or follower base. If the text does not show an attitude, say "neutral".
+- Some videos start with a "Creator history" line: how this creator's OTHER videos in the study were coded. It is real data, not a guess. Use it only when the video's own words do not show an attitude: then give the targets the attitude that matches the creator's usual side, and set confidence to 2.
+- If the creator pushes their OWN side to do better while opposing the other side ("Democrats need to fight harder against Trump"), mark their own side "neutral" and the other side "negative".
+
+STEP 2. TAKES SIDE: "yes" if the creator favors one party over the other, "no" if the video is straight news, non-partisan issue content, or criticizes both parties equally, "not political" if it is not about politics at all.
+
+EXAMPLES (made up, for guidance only):
+
+Video: Description: MAGA was 100% right, eggs are SO cheap now 🙃 #maga #trump
+Answer: {"reason": "Sarcastic: mocks MAGA's promise about prices.", "targets": [{"name": "MAGA", "attitude": "negative", "evidence": "eggs are SO cheap now 🙃", "party": "Republican"}], "takes_side": "yes", "confidence": 4}
+
+Video: Description: the party of tolerance strikes again, so loving and peaceful 🙃 #democrat #resist
+Answer: {"reason": "Sarcastic: mocks Democrats as intolerant.", "targets": [{"name": "Democrats", "attitude": "negative", "evidence": "party of tolerance strikes again 🙃", "party": "Democrat"}], "takes_side": "yes", "confidence": 4}
+
+Video: Description: so proud of Trump for standing firm, the Democrats wrecked this economy #maga
+Answer: {"reason": "Praises Trump, blames Democrats.", "targets": [{"name": "Trump", "attitude": "positive", "evidence": "so proud of Trump", "party": "Republican"}, {"name": "Democrats", "attitude": "negative", "evidence": "wrecked this economy", "party": "Democrat"}], "takes_side": "yes", "confidence": 4}
+
+Video: Description: so proud of the Dems for fighting back, Trump's cuts are cruel #resist
+Answer: {"reason": "Praises Democrats, blames Trump.", "targets": [{"name": "Democrats", "attitude": "positive", "evidence": "so proud of the Dems", "party": "Democrat"}, {"name": "Trump", "attitude": "negative", "evidence": "cuts are cruel", "party": "Republican"}], "takes_side": "yes", "confidence": 4}
+
+Video: On-screen text: watching ICE get booed out of every city 😂 | Hashtags: #ice #trump #immigration
+Answer: {"reason": "Celebrates opposition to ICE.", "targets": [{"name": "ICE", "attitude": "negative", "evidence": "booed out of every city 😂", "party": "Republican"}], "takes_side": "yes", "confidence": 4}
+
+Video: On-screen text: watching the socialists cry about their rent-free city 😂 | Hashtags: #mamdani #nyc #socialism
+Answer: {"reason": "Mocks Mamdani's supporters.", "targets": [{"name": "Mamdani", "attitude": "negative", "evidence": "socialists cry 😂", "party": "Democrat"}], "takes_side": "yes", "confidence": 4}
+
+Video: Description: Trump 2028?? 🇺🇸 | Creator: @patriotmom (bio: 🇺🇸✝️)
+Answer: {"reason": "Cheers a Trump run.", "targets": [{"name": "Trump", "attitude": "positive", "evidence": "Trump 2028?? 🇺🇸", "party": "Republican"}], "takes_side": "yes", "confidence": 3}
+
+Video: Description: Kamala 2028 💙 | Creator: @bluewave_girl (bio: 🌊)
+Answer: {"reason": "Cheers a Harris run.", "targets": [{"name": "Kamala Harris", "attitude": "positive", "evidence": "Kamala 2028 💙", "party": "Democrat"}], "takes_side": "yes", "confidence": 3}
+
+Video: Description: replying to @user #politics | Creator: @patriot_takes_daily
+Answer: {"reason": "No content shows an attitude; the handle alone is not evidence.", "targets": [], "takes_side": "yes", "confidence": 1}
+
+Video: Creator: @localnews (verified) | On-screen text: Senate passes border funding bill | Spoken: The Senate voted 52 to 48 on Tuesday...
+Answer: {"reason": "Straight news report.", "targets": [{"name": "Senate", "attitude": "neutral", "evidence": "voted 52 to 48", "party": "neither"}], "takes_side": "no", "confidence": 4}
+
+Video: Description: neither party cares about you #thirdparty | Spoken: Democrats and Republicans both take the same donor money...
+Answer: {"reason": "Criticizes both parties equally.", "targets": [{"name": "Democrats", "attitude": "negative", "evidence": "same donor money", "party": "Democrat"}, {"name": "Republicans", "attitude": "negative", "evidence": "same donor money", "party": "Republican"}], "takes_side": "no", "confidence": 4}
+
+VIDEO:
+{VIDEO}
+
+Answer with JSON only, in exactly this format (reason first, one sentence):
+{"reason": "...", "targets": [{"name": "...", "attitude": "positive" | "negative" | "neutral", "evidence": "...", "party": "Republican" | "Democrat" | "neither"}], "takes_side": "yes" | "no" | "not political", "confidence": 1-5}
