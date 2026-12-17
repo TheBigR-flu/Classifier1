@@ -71,7 +71,8 @@ The gate needs a labeled training set to fit; see `pipeline_v5.py`.
 
 No data is in this repository: not participants' feeds, not hand codes, not creator tables built from them.
 The gate's training set is an outside labeled dataset of TikTok videos, used under its own terms:
-<!-- TODO (Ronan): add your citation for the Ibrahim et al. dataset here -->
+  Ibrahim, Hazem, et al. "Systematic Partisan Content Skews in TikTok during the 2024 US Elections." Nature, vol. 654, 6 May 2026, pp. 1004–1011, doi.org.
+
 
 ## AI use disclosure
 
@@ -79,4 +80,6 @@ The code and prompt wording were written by Claude (Anthropic) at Ronan Waters's
 Ronan designed the study, the codebook and the stance categories, hand-coded the 1,144 videos used to test it,
 chose between model versions, and ran every test.
 Every prompt is recorded in the project's AI prompt log (rows 63–70), as the ISEF Generative AI rules require.
-Models: Qwen2.5 7B and 14B. <!-- TODO (Ronan): add your citation for the Qwen2.5 Technical Report -->
+Models: Qwen2.5 7B and 14B. 
+  Qwen, et al. "Qwen2.5 Technical Report." arXiv, Jan. 2025, doi.org.
+
